@@ -9,5 +9,33 @@
   "harness_revision": "3c7feca4c5b3db77c2eb837228d8c3240ce17095",
   "repository": "lean4human/L4H-20261209-112403-F211-MahmoudStabilizerPairLocalUnitaryEquivalence",
   "schema": "mathesis.paper-targets.v1",
-  "targets": {}
+  "targets": {
+    "proposition": {
+      "kind": "open-question",
+      "reading": {
+        "en": {
+          "statement": "Theorem 5.3(ii) gives the two $[[5,2]]$ stabilizer codes $S_A,S_B$, and Theorem 5.3(iii) gives the two $[[6,3]]$ codes $S_+,S_-$. Their generators are\n\n$$\n\\begin{aligned}\nS_A&=\\langle ZZZZI,XXIIX,IIXXX\\rangle,&\nS_B&=\\langle ZZIZX,XIZXI,IXXYI\\rangle,\\\\\nS_+&=\\langle XXIIXX,IIXXXX,ZZZZIX\\rangle,&\nS_-&=\\langle XXZXII,ZZXYII,IZZZXX\\rangle.\n\\end{aligned}\n$$\n\nWrite $\\mathcal C(S)$ for the codespace of $S$. Does at least one of the two pairs $(S_A,S_B)$ and $(S_+,S_-)$ admit a product of single-qubit unitaries composed with a qubit permutation that maps the first codespace onto the second? For a pair $(S,T)$ of length $n$, the required equality is\n\n$$(U_1\\otimes\\cdots\\otimes U_n)P_\\sigma\\,\\mathcal C(S)=\\mathcal C(T),\\qquad U_j\\in U(2),\\quad \\sigma\\in S_n.$$",
+          "title": "Mahmoud’s Question 5.4 on local-unitary equivalence of two stabilizer-code pairs",
+          "value": "These examples test whether the extension obstruction persists for the physical codespaces when arbitrary single-qubit unitaries and qubit permutations are allowed. Both pairs have full support, so the idle-qubit count agrees on the two sides."
+        },
+        "zh": {
+          "statement": "定理 5.3(ii) 给出两个 $[[5,2]]$ 稳定子码 $S_A,S_B$，定理 5.3(iii) 给出两个 $[[6,3]]$ 稳定子码 $S_+,S_-$。它们的生成元如下。\n\n$$\n\\begin{aligned}\nS_A&=\\langle ZZZZI,XXIIX,IIXXX\\rangle,&\nS_B&=\\langle ZZIZX,XIZXI,IXXYI\\rangle,\\\\\nS_+&=\\langle XXIIXX,IIXXXX,ZZZZIX\\rangle,&\nS_-&=\\langle XXZXII,ZZXYII,IZZZXX\\rangle.\n\\end{aligned}\n$$\n\n记 $\\mathcal C(S)$ 为 $S$ 的码空间。在 $(S_A,S_B)$ 和 $(S_+,S_-)$ 两对码中，是否至少有一对可以通过单量子比特酉算符的张量积与量子比特置换的复合，将前者的码空间映到后者的整个码空间？对长度为 $n$ 的一对码 $(S,T)$，所求等式为\n\n$$(U_1\\otimes\\cdots\\otimes U_n)P_\\sigma\\,\\mathcal C(S)=\\mathcal C(T),\\qquad U_j\\in U(2),\\quad \\sigma\\in S_n.$$",
+          "title": "Mahmoud 问题 5.4 中两组稳定子码的局域酉等价性",
+          "value": "两组实例检验放宽到任意单量子比特酉算符与量子比特置换后，延拓障碍是否仍存在于物理码空间层面。每对码的两侧均为全支撑，闲置量子比特计数相同。"
+        }
+      },
+      "source": {
+        "authors": [
+          "Ali Assem Mahmoud"
+        ],
+        "locator": "arXiv:2607.26214v1, p. 11, Question 5.4, first sentence, referring to Theorem 5.3(ii)–(iii) on pp. 10–11. Repeated in §6.2(1), p. 12.",
+        "path": "README.md",
+        "prior_credit": "Mahmoud constructs both full-support pairs and establishes their weight isometry and monomial inequivalence in Theorem 5.3(ii)–(iii). The TrureTuring dossier records a formal refutation of local-unitary equivalence with qubit permutations for both pairs, using a subspace invariant indexed by sets of qubits.",
+        "revision": "2236a029b06e6d53fdedc7eaf1d495013e4aef4b",
+        "sha256": "0e0be20d6e27b3661f09e500686c667275ed3b1af77302f52e3a358a36b53bf0"
+      },
+      "state": "preparing",
+      "target_digest": "2734204246737e8c21178c6cc4090f9b7c9fb2c695fbd814a3866e4f55d069c1"
+    }
+  }
 }
