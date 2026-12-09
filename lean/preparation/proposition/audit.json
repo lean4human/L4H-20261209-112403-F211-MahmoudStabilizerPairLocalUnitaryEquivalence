@@ -1,0 +1,109 @@
+{
+  "clauses": [
+    {
+      "boundary_cases": "The theorem's k ≤ 3 restriction concerns minimum length among possible counterexamples. The fixed length-five pair uses three independent generators and the target makes no minimality assertion.",
+      "clause": "length-five-stabilizers",
+      "conclusion": "The first disjunct compares the physical code subspaces from exactly the two length-five lists, with SA as the domain and SB as the image.",
+      "definitions": "The entries in each Lean row give single-qubit Pauli labels. The three rows of each array reproduce the printed generator list in its displayed order.",
+      "dependencies": "The two vector literals use the local Pauli alphabet and supply the generator tuple to the common codespace definition at n = 5.",
+      "hypotheses": "Theorem 5.3(ii) proves full support and weight isometry for these particular two codes by matching the listed generators. The branch uses these fixed data without an additional hypothesis.",
+      "nonvacuity": "For each list the eight binary sums of the three Pauli labels are distinct and the labels commute pairwise. Their stabilizer projector has rank 2⁵/8 = 4, so both codespaces are nonzero.",
+      "quantifiers": "The length-five branch uses two fixed ordered triples of generators, each indexed by Fin 3 with five qubit positions indexed by Fin 5.",
+      "scope_and_credit": "Mahmoud gives the lists and the weight-isometry and monomial-inequivalence results in Theorem 5.3(ii), pp. 10–11. Question 5.4 asks the further physical equivalence question.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The lower bound four in Theorem 5.3(iii) is on the weights of nonidentity stabilizer elements. The paper reports code distance one for these examples.",
+      "clause": "length-six-stabilizers",
+      "conclusion": "The second disjunct compares the physical code subspaces of these two length-six lists, with Splus as the domain and Sminus as the image.",
+      "definitions": "The arrays are XXIIXX, IIXXXX, ZZZZIX and XXZXII, ZZXYII, IZZZXX in the exact order of Theorem 5.3(iii). Each entry is a single Pauli label.",
+      "dependencies": "The vector literals use the same Pauli constructors and the same codespace definition as the length-five branch, specialized to Fin 6.",
+      "hypotheses": "Theorem 5.3(iii) gives a weight-preserving isometry between the fixed examples. Full support follows from every position having a nonidentity entry in some generator.",
+      "nonvacuity": "Each length-six triple consists of independent commuting Pauli labels. The stabilizer projector has rank 2⁶/8 = 8 for each code.",
+      "quantifiers": "The length-six branch uses two fixed ordered triples of generators, indexed by Fin 3, and six qubit positions indexed by Fin 6.",
+      "scope_and_credit": "Mahmoud gives the fixed length-six examples and their monomial inequivalence on p. 11, Theorem 5.3(iii). The first sentence of Question 5.4 names this pair.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "Changing signs of the three independent lifts is realized by conjugation by a product Pauli. Nondegeneracy of the binary symplectic form makes its pairing onto the dual of the span of the three labels.",
+      "clause": "pauli-representatives",
+      "conclusion": "The matrix representatives act on each qubit factor, so identical words in the print and Lean encode the same tensor factors up to the allowed choice of lifts.",
+      "definitions": "The displayed X exchanges the two basis vectors, Z is diagonal with entries 1 and −1, I is the identity, and iXZ is the usual Hermitian Y.",
+      "dependencies": "The matrix identity, literal notation, multiplication and complex scalar action implement the stated I, X, Z and Y choices.",
+      "hypotheses": "Section 2.1 identifies the qubit Pauli labels modulo phases. The chosen Hermitian lifts give generators of order two for each commuting label triple.",
+      "nonvacuity": "Each label receives an explicit matrix. Product Pauli conjugation identifies the joint eigenspaces for all compatible generator signs and preserves the existence of a local-unitary witness.",
+      "quantifiers": "The four cases define one complex two-by-two matrix for each label at each coordinate, with one matrix convention shared by all four lists.",
+      "scope_and_credit": "Mahmoud's §2.1 fixes the Pauli labels modulo phase. The explicit matrix convention in the frozen statement chooses representatives without changing the equivalence question.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "Each local identity factor gives the identity action at its qubit, including the identity letters explicitly appearing in all four examples.",
+      "clause": "tensor-action",
+      "conclusion": "Both a stabilizer word and the chosen family of local matrices act on the complex vector space by the corresponding tensor-product matrix.",
+      "definitions": "Finite product of component matrix entries is the matrix of the tensor operator in the computational product basis. wordOp supplies the Pauli matrices in the order of its word.",
+      "dependencies": "Finite products range over Fin n. Matrix.of assigns the computed entry to each pair of computational basis indices.",
+      "hypotheses": "The factors act on complex two-dimensional spaces, and the two index types are the complete computational bit strings at each fixed length.",
+      "nonvacuity": "The basis has 2⁵ or 2⁶ vectors. Choosing every local factor equal to the identity gives the global identity operator on either basis.",
+      "quantifiers": "For every row and column bit string x and y and every coordinate i, the tensor matrix uses the entry of the i-th factor in row x(i) and column y(i).",
+      "scope_and_credit": "The paper's §2.1 describes tensor-product Pauli operators and Question 5.4 quantifies a product unitary on the same qubit factors.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The all-zero vector belongs to every codespace. Nonidentity products of the three independent labels have trace zero, which rules out a zero-dimensional eigenspace here.",
+      "clause": "codespace",
+      "conclusion": "Fixing the generators is equivalent to fixing the whole stabilizer group, so Lean's submodule is the codespace whose image is compared.",
+      "definitions": "The carrier consists of computational-basis vectors fixed by the linear action of every generator word. Closure under addition, zero and complex scalar multiplication yields the complex submodule.",
+      "dependencies": "Matrix.mulVec supplies the word action and the Mathlib additive and scalar compatibility lemmas prove closure of the carrier.",
+      "hypotheses": "The displayed words lift independent commuting Pauli labels. Every code group element is a product of the three displayed Hermitian generators.",
+      "nonvacuity": "The product of the three commuting projectors (I+G)/2 has trace 2ⁿ/8, as only the empty generator product has an identity label. The rank is positive at n = 5 and n = 6.",
+      "quantifiers": "For every vector ψ, membership requires the fixed-vector equation for each of the three generator indices j in Fin 3.",
+      "scope_and_credit": "The physical spaces are those of Mahmoud's Theorem 5.3(ii)–(iii) and Question 5.4. The standard stabilizer lift convention agrees with §2.1.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The identity permutation gives the identity matrix. Using the inverse indexing convention would range over the same witnesses because every permutation is allowed.",
+      "clause": "qubit-permutation",
+      "conclusion": "The selected matrix is the qubit permutation in the frozen formula. Its inverse is the matrix obtained from the inverse coordinate permutation.",
+      "definitions": "A row has its unique nonzero entry equal to one at y = x composed with σ. Acting on vector amplitudes therefore gives ψ evaluated at x composed with σ.",
+      "dependencies": "Matrix.of and function composition construct the permutation matrix directly from the bijection of qubit positions.",
+      "hypotheses": "The permutation is an Equiv.Perm of Fin n, hence invertible on the coordinate set, and ψ is expressed in the full computational basis.",
+      "nonvacuity": "Equiv.Perm (Fin n) contains the identity and transpositions for both lengths. The action is defined for every computational basis bit string.",
+      "quantifiers": "The operator is defined for each bijection σ of the n qubit coordinates and every row and column basis label x and y.",
+      "scope_and_credit": "Question 5.4 allows a qubit permutation. The computational-basis convention in the manuscript specifies the corresponding action on amplitudes.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "Local phases and the identity matrices are allowed. Permuting the tensor factors when swapping the order of the two operations preserves the set of allowed maps.",
+      "clause": "local-unitary-image",
+      "conclusion": "The image of the first codespace equals the entire second codespace. Inverting the map yields the reverse equivalence since reindexing tensor factors keeps the inverse in the allowed family.",
+      "definitions": "The tensor operator of this unitary family multiplies the qubit permutation matrix on the left. Matrix.toLin' turns the composite into a complex linear map, and Submodule.map forms the whole image.",
+      "dependencies": "Mathlib's matrix unitary group, matrix multiplication, Matrix.toLin' and Submodule.map give the group of local factors and the image equality.",
+      "hypotheses": "Each local factor is an element of Matrix.unitaryGroup, allowing all U(2) matrices. The sole coordinate permutation is shared across that pair's tensor operator.",
+      "nonvacuity": "The quantified operator family contains the identity and arbitrary local basis changes. The two sides within each branch lie in the same complex space and have the same positive dimension.",
+      "quantifiers": "For each pair there exist a family indexed by Fin n of complex two-by-two unitary matrices and a permutation of Fin n.",
+      "scope_and_credit": "The first sentence of Mahmoud's Question 5.4 asks about arbitrary product unitaries with a qubit permutation and equality of physical codespaces.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "A witness for either one pair would establish the frozen positive proposition. Deciding each pair separately as in §6.2(1) requires both individual outcomes, and the refutation supplies both.",
+      "clause": "question-5-4-first-sentence",
+      "conclusion": "The positive direction asserts equivalence of at least one of the two pairs. Refuting that disjunction entails inequivalence of each pair individually.",
+      "definitions": "The two applications of Equivalent use the fixed code subspaces within each pair. The outside connective is the logical disjunction requested by the frozen positive question.",
+      "dependencies": "The target combines the earlier Pauli, codespace and equivalence definitions and uses only its three Mathlib imports. The cited upstream proof is external to the target.",
+      "hypotheses": "Theorem 5.3 supplies the already established full-support and weight-isometry properties of these fixed examples. There are zero free code or length parameters in the proposition.",
+      "nonvacuity": "The two branches concern nonzero subspaces in dimensions 32 and 64. Each asks for an actual map between distinct named codespaces of equal dimension.",
+      "quantifiers": "Each disjunct introduces its own existential unitary family and permutation. The length-five and length-six witnesses belong to their own coordinate types.",
+      "scope_and_credit": "Mahmoud poses the first sentence of Question 5.4 on p. 11 and restates the concrete instances in §6.2(1). The formal negative answer is the fixed TrureTuring result.",
+      "verdict": "matches"
+    }
+  ],
+  "disposition": "supported",
+  "omitted_source_clauses": [],
+  "proposal_digest": "b32347ade3c1730cb130ad640076f9a52e07b8548db9a79b91381b26fa046df2",
+  "repository": "lean4human/L4H-20261209-112403-F211-MahmoudStabilizerPairLocalUnitaryEquivalence",
+  "reviewer_operation": "site-review-DnvU0UTi2J4eKMqU5GWZdEDR71-0Uskqm6jvn1WnO5E",
+  "schema": "mathesis.paper-target-audit.v1",
+  "source_completeness_argument": "I compared the archived arXiv v1 PDF and its text for §2.1, Theorem 5.3(ii)–(iii), the first sentence of Question 5.4 and §6.2(1) with the frozen README and Lean bytes. The clauses cover all four generator tuples, Hermitian Pauli lifts, tensor action, joint eigenspaces, qubit permutation and the full image identity with independent existential choices. The paper establishes weight isometry and monomial inequivalence for the fixed examples and leaves their local-unitary equivalence open. The broad existential form of codespace-level failure in §6.2(1) follows from either concrete refutation with the paper's full-support weight-isometry evidence. The general LU versus monomial question in the next sentence has independent quantifiers.",
+  "source_digest": "0e0be20d6e27b3661f09e500686c667275ed3b1af77302f52e3a358a36b53bf0",
+  "target_id": "proposition"
+}
