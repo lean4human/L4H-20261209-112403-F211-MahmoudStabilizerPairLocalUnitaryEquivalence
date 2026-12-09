@@ -24,6 +24,30 @@
           "value": "两组实例检验放宽到任意单量子比特酉算符与量子比特置换后，延拓障碍是否仍存在于物理码空间层面。每对码的两侧均为全支撑，闲置量子比特计数相同。"
         }
       },
+      "review": {
+        "boundary_cases": "Hermitian generator sign choices are related by local Pauli conjugation. Inverse maps and inverse coordinate indexing preserve the full allowed family. Either branch would suffice for a positive answer, and negation rules out both branches.",
+        "correspondence": {
+          "conclusion": "There is at least one pair for which a product local unitary composed with a qubit permutation maps its first codespace onto its second.",
+          "correspondence": "The printed generator rows, qubit counts, stabilizer lift, local unitary family, coordinate permutation and image equality correspond to the frozen manuscript and Lean definitions. The Lean disjunction gives separate existential choices in the two branches.",
+          "definitions": "The standard Hermitian Pauli matrices lift the printed labels. Computational-basis matrices implement tensor products and coordinate permutations. The codespace is the complex joint +1 eigenspace.",
+          "hypotheses": "The statement uses only the four named full-support codes and the weight isometries already provided for the fixed pairs by Theorem 5.3. The local factors range over U(2) and the coordinate map over all qubit permutations.",
+          "reviewer": "site-review-DnvU0UTi2J4eKMqU5GWZdEDR71-0Uskqm6jvn1WnO5E",
+          "scope": "This target registers the positive answer to the first sentence of Question 5.4. The later general weight-isometric LU versus monomial equivalence question has broader quantifiers.",
+          "source_statement": "Ali Assem Mahmoud, arXiv:2607.26214v1, p. 11, Question 5.4, first sentence, with the data of Theorem 5.3(ii)–(iii), pp. 10–11. Sections 1.3 and 6.2(1) also identify the concrete cases."
+        },
+        "dependencies": "The frozen file imports Mathlib.Basic.Complex.Basic, Mathlib.LinearAlgebra.Matrix.ToLin and Mathlib.LinearAlgebra.UnitaryGroup. It defines the finite examples and the proposition directly.",
+        "domains": "The ambient Hilbert spaces are the complex amplitudes indexed by binary strings of length five or six. Each local factor is a two-by-two complex unitary and the permutation acts on the finite set of qubits.",
+        "evidence": {
+          "audit_sha256": "7babd5f534aa6792aeea9626a611cae67baa2b85ff63e191e81596b0f8432049",
+          "owner_pull_request": 1,
+          "proposal_sha256": "b32347ade3c1730cb130ad640076f9a52e07b8548db9a79b91381b26fa046df2"
+        },
+        "nonvacuity": "Each stabilizer generator triple has three independent commuting labels. The joint +1 projector has trace 2ⁿ/8, giving positive dimensions four and eight for the two lengths.",
+        "preparer": "site-publication-2236a029b06e6d53fdedc7eaf1d495013e4aef4b",
+        "reviewer": "site-review-DnvU0UTi2J4eKMqU5GWZdEDR71-0Uskqm6jvn1WnO5E",
+        "source_sha256": "0e0be20d6e27b3661f09e500686c667275ed3b1af77302f52e3a358a36b53bf0",
+        "target_digest": "2734204246737e8c21178c6cc4090f9b7c9fb2c695fbd814a3866e4f55d069c1"
+      },
       "source": {
         "authors": [
           "Ali Assem Mahmoud"
@@ -34,7 +58,7 @@
         "revision": "2236a029b06e6d53fdedc7eaf1d495013e4aef4b",
         "sha256": "0e0be20d6e27b3661f09e500686c667275ed3b1af77302f52e3a358a36b53bf0"
       },
-      "state": "preparing",
+      "state": "ready",
       "target_digest": "2734204246737e8c21178c6cc4090f9b7c9fb2c695fbd814a3866e4f55d069c1"
     }
   }
